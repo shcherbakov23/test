@@ -1,199 +1,887 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Вход в проект</title>
+    <meta name="theme-color" content="#f5f6fb">
+    <title>Вход в аккаунт</title>
+
     <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; padding: 32px 18px; font: 16px/1.5 system-ui, sans-serif; color: #20252b; background: #f4f6f8; }
-        main { max-width: 680px; margin: auto; }
-        section, details { background: white; border: 1px solid #dce2e7; border-radius: 12px; padding: 22px; margin-bottom: 18px; }
-        h1 { margin: 0 0 6px; font-size: 28px; } h2 { margin: 0 0 14px; font-size: 20px; }
-        p { margin: 10px 0; } label { display: block; margin-top: 12px; }
-        input { width: 100%; padding: 10px; border: 1px solid #aab5bf; border-radius: 7px; font: inherit; }
-        button { font: inherit; cursor: pointer; border: 1px solid #bcc6ce; border-radius: 7px; padding: 10px 16px; background: #fff; color: #20252b; }
-        button:hover { background: #edf4f1; } button:disabled { opacity: .55; cursor: wait; }
-        .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .primary { background: #207653; color: white; border-color: #207653; }
-        .primary:hover { background: #195e42; } .muted { color: #586572; font-size: 14px; }
-        .notice { border-left: 4px solid #ad7500; background: #fff8df; padding: 12px; margin: 16px 0; }
-        code { overflow-wrap: anywhere; font-size: 14px; } summary { cursor: pointer; font-weight: 600; }
-        [role="status"], [role="alert"] { overflow-wrap: anywhere; }
-        [hidden] { display: none !important; }
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Arial, sans-serif;
+            color: #202438;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    #e9e3ff 0,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 85% 85%,
+                    #e2edff 0,
+                    transparent 35%
+                ),
+                #f6f7fb;
+        }
+
+        main {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border: 1px solid #eaeaf0;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow:
+                0 25px 70px rgba(32, 38, 72, 0.07),
+                0 5px 15px rgba(32, 38, 72, 0.02);
+        }
+
+        .logo {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0edff;
+            color: #7556df;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0 0 13px;
+            font-size: 30px;
+            font-weight: 750;
+            letter-spacing: -0.9px;
+            line-height: 1.2;
+        }
+
+        .description {
+            margin: 0 0 30px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #7d8498;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .social-button {
+            display: grid;
+            grid-template-columns: 26px 1fr 26px;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            min-height: 60px;
+            padding: 14px 18px;
+
+            background: #ffffff;
+            color: #252a3b;
+
+            border: 1px solid #e2e4ec;
+            border-radius: 14px;
+
+            font: inherit;
+            font-size: 14px;
+            font-weight: 650;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .social-button:hover:not(:disabled) {
+            background: #faf9ff;
+            border-color: #b7a9ef;
+            box-shadow: 0 6px 20px rgba(100, 79, 181, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .social-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .social-button:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .social-button:focus-visible,
+        .logout-button:focus-visible {
+            outline: 3px solid #bcaeff;
+            outline-offset: 3px;
+        }
+
+        .social-icon {
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-text {
+            text-align: center;
+        }
+
+        .arrow {
+            color: #a4aabc;
+            font-size: 24px;
+            font-weight: 400;
+            text-align: right;
+            line-height: 1;
+        }
+
+        .helper {
+            margin: 24px 0 0;
+            color: #8b92a3;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eff0f4;
+            margin: 28px 0 20px;
+        }
+
+        .security {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: #9399a8;
+            font-size: 12px;
+        }
+
+        .security svg {
+            flex-shrink: 0;
+        }
+
+        .status-area {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .status-dot {
+            flex-shrink: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8068dc;
+            margin-top: 5px;
+        }
+
+        #auth-status {
+            margin: 0;
+            color: #81889a;
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 14px;
+            background: #fff8e9;
+            border: 1px solid #f1e4c2;
+            border-radius: 12px;
+            color: #7c612c;
+            font-size: 13px;
+        }
+
+        .account-success {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e9f9f1;
+            color: #258f62;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        #account-name {
+            margin: 0 0 5px;
+            font-size: 18px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        #account-email {
+            color: #81889a;
+            font-size: 14px;
+            margin: 0 0 28px;
+            overflow-wrap: anywhere;
+        }
+
+        .logout-button {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 20px;
+
+            border: 1px solid #e3e3ed;
+            border-radius: 13px;
+
+            background: #ffffff;
+            color: #35394e;
+
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .logout-button:hover:not(:disabled) {
+            background: #f8f6ff;
+        }
+
+        .logout-button:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #a2a7b5;
+            font-size: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+
+            .auth-card {
+                padding: 30px 24px;
+                border-radius: 21px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .social-button {
+                min-height: 58px;
+                padding: 13px 15px;
+                font-size: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .social-button,
+            .logout-button {
+                transition: none;
+            }
+        }
     </style>
 </head>
+
 <body>
+
 <main>
-    <section aria-labelledby="auth-title">
-        <h1 id="auth-title">Вход в аккаунт</h1>
-        <p class="muted">Войти через Google или GitHub</p>
-        <p class="muted">При первом входе аккаунт создаётся автоматически.</p>
-        <div id="local-notice" class="notice" hidden>
-            Для входа откроется защищённая страница проекта в интернете. Локальный сервер запускать не требуется.
-        </div>
+
+    <section class="auth-card" aria-labelledby="auth-title">
+
+        <!-- ЭКРАН АВТОРИЗАЦИИ -->
+
         <div id="login-panel">
-            <p>Выбери аккаунт, с которым хочешь войти.</p>
-            <div class="buttons">
-                <button id="google-button" type="button" onclick="login('google')">Войти через Google</button>
-                <button id="github-button" type="button" onclick="login('github')">Войти через GitHub</button>
+
+            <div class="logo" aria-hidden="true">
+                <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <rect
+                        x="4"
+                        y="10"
+                        width="16"
+                        height="11"
+                        rx="3"
+                    />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                    <path d="M12 14v3"/>
+                </svg>
             </div>
+
+            <h1 id="auth-title">
+                Добро пожаловать!
+            </h1>
+
+            <p class="description">
+                Войдите в свой аккаунт, чтобы продолжить.
+                Выберите удобный способ авторизации.
+            </p>
+
+            <div class="buttons">
+
+                <!-- GOOGLE -->
+
+                <button
+                    id="google-button"
+                    class="social-button"
+                    type="button"
+                    onclick="login('google')"
+                >
+
+                    <span class="social-icon" aria-hidden="true">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                fill="#4285F4"
+                                d="M21.35 12.22c0-.7-.06-1.36-.18-2H12v3.78h5.39a4.62 4.62 0 0 1-2 3.03v2.49h3.23c1.9-1.75 2.73-4.32 2.73-7.3z"
+                            />
+                            <path
+                                fill="#34A853"
+                                d="M12 22c2.7 0 4.97-.9 6.62-2.48l-3.23-2.49c-.9.61-2.05.97-3.39.97-2.61 0-4.83-1.76-5.62-4.12H3.05v2.57A10 10 0 0 0 12 22z"
+                            />
+                            <path
+                                fill="#FBBC05"
+                                d="M6.38 13.88A6 6 0 0 1 6.07 12c0-.65.11-1.29.31-1.88V7.55H3.05a10 10 0 0 0 0 8.9l3.33-2.57z"
+                            />
+                            <path
+                                fill="#EA4335"
+                                d="M12 6c1.47 0 2.79.51 3.83 1.52L18.7 4.6C16.97 2.99 14.7 2 12 2a10 10 0 0 0-8.95 5.55l3.33 2.57C7.17 7.76 9.39 6 12 6z"
+                            />
+                        </svg>
+                    </span>
+
+                    <span class="social-text">
+                        Продолжить с Google
+                    </span>
+
+                    <span class="arrow" aria-hidden="true">
+                        ›
+                    </span>
+
+                </button>
+
+                <!-- GITHUB -->
+
+                <button
+                    id="github-button"
+                    class="social-button"
+                    type="button"
+                    onclick="login('github')"
+                >
+
+                    <span class="social-icon" aria-hidden="true">
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="#242936"
+                        >
+                            <path
+                                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.21.68-.48v-1.85c-2.77.6-3.36-1.18-3.36-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.04 1.54 1.04.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.64-1.34-2.21-.25-4.54-1.1-4.54-4.94 0-1.1.39-1.99 1.03-2.69-.1-.26-.45-1.28.1-2.65 0 0 .84-.27 2.75 1.03A9.59 9.59 0 0 1 12 6.84c.85 0 1.7.11 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.69.92.69 1.86v2.72c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+                            />
+                        </svg>
+                    </span>
+
+                    <span class="social-text">
+                        Продолжить с GitHub
+                    </span>
+
+                    <span class="arrow" aria-hidden="true">
+                        ›
+                    </span>
+
+                </button>
+
+            </div>
+
+            <p class="helper">
+                Впервые здесь? Не нужно регистрироваться отдельно.
+                Аккаунт создастся автоматически после входа.
+            </p>
+
         </div>
+
+        <!-- ЭКРАН ПОСЛЕ ВХОДА -->
+
         <div id="account-panel" hidden>
-            <p>Вы вошли: <strong id="account-name"></strong></p>
-            <p id="account-email" class="muted"></p>
-            <button id="logout-button" type="button" onclick="logout()">Выйти из аккаунта</button>
+
+            <div class="account-success" aria-hidden="true">
+                <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M5 12.5 10 17l9-10"/>
+                </svg>
+            </div>
+
+            <h1>С возвращением!</h1>
+
+            <p class="description">
+                Вы успешно вошли в свой аккаунт.
+            </p>
+
+            <p id="account-name"></p>
+
+            <p id="account-email"></p>
+
+            <button
+                id="logout-button"
+                class="logout-button"
+                type="button"
+                onclick="logout()"
+            >
+                Выйти из аккаунта
+            </button>
+
         </div>
-        <p id="auth-status" role="status" aria-live="polite">Проверяем вход…</p>
+
+        <!-- СИСТЕМНЫЕ УВЕДОМЛЕНИЯ -->
+
+        <div id="local-notice" class="notice" hidden>
+            Для входа откроется опубликованная страница сайта.
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="security">
+            <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M12 22c5-2 8-5.5 8-10V5l-8-3-8 3v7c0 4.5 3 8 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+
+            <span>Авторизация через Supabase</span>
+        </div>
+
+        <div class="status-area">
+            <span class="status-dot" aria-hidden="true"></span>
+
+            <p id="auth-status" role="status" aria-live="polite">
+                Проверяем вход…
+            </p>
+        </div>
+
     </section>
+
+    <div class="footer">
+        © 2026 · Все права защищены
+    </div>
 
 </main>
 
-<!-- Та же библиотека Supabase JS 2, что использовалась в исходном файле. -->
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
     const SITE_URL = "https://shcherbakov23.github.io/test/";
+
     const DEFAULT_CONNECTION = {
         url: "https://cjqsglshfgyuepjhbzrr.supabase.co",
         key: "sb_publishable_lXkNhSHyOVHdCyO1rfH1Uw_KRr8ceMH"
     };
+
     const CONNECTION_STORAGE = "user-form-supabase-connection-v2";
+
     let connection = { ...DEFAULT_CONNECTION };
+
     let db;
     let saving = false;
     let authBusy = false;
     let authSubscription;
+
     const byId = id => document.getElementById(id);
-    const isWeb = () => location.protocol === "http:" || location.protocol === "https:";
+
+    const isWeb = () =>
+        location.protocol === "http:" ||
+        location.protocol === "https:";
+
     const redirectUrl = () => isWeb()
         ? location.origin + location.pathname
         : "Адрес будет показан при открытии опубликованной страницы";
 
     function validateConnection(value) {
+
         const url = new URL(value.url);
-        if (url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co") ||
-            url.username || url.password || (url.pathname !== "/" && url.pathname !== "") || url.search || url.hash) {
-            throw new Error("Вставь Project URL вида https://PROJECT_ID.supabase.co");
+
+        if (
+            url.protocol !== "https:" ||
+            !url.hostname.endsWith(".supabase.co") ||
+            url.username ||
+            url.password ||
+            (url.pathname !== "/" && url.pathname !== "") ||
+            url.search ||
+            url.hash
+        ) {
+            throw new Error(
+                "Вставь Project URL вида https://PROJECT_ID.supabase.co"
+            );
         }
+
         const key = value.key.trim();
-        if (key.startsWith("sb_secret_")) throw new Error("Нужен публичный Publishable key, а не Secret key.");
-        if (key.startsWith("eyJ")) {
-            let payload;
-            try {
-                const part = key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-                payload = JSON.parse(atob(part));
-            } catch (_) { throw new Error("Не удалось прочитать anon key. Скопируй его целиком."); }
-            if (payload.role !== "anon") throw new Error("Используй публичный anon key. service_role здесь недопустим.");
-        } else if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) {
-            throw new Error("Вставь Publishable key, который начинается с sb_publishable_.");
+
+        if (key.startsWith("sb_secret_")) {
+            throw new Error(
+                "Нужен публичный Publishable key, а не Secret key."
+            );
         }
-        return { url: url.origin, key };
+
+        if (key.startsWith("eyJ")) {
+
+            let payload;
+
+            try {
+                const part = key
+                    .split(".")[1]
+                    .replace(/-/g, "+")
+                    .replace(/_/g, "/");
+
+                payload = JSON.parse(atob(part));
+
+            } catch (_) {
+                throw new Error(
+                    "Не удалось прочитать anon key. Скопируй его целиком."
+                );
+            }
+
+            if (payload.role !== "anon") {
+                throw new Error(
+                    "Используй публичный anon key. service_role здесь недопустим."
+                );
+            }
+
+        } else if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) {
+            throw new Error(
+                "Вставь Publishable key, который начинается с sb_publishable_."
+            );
+        }
+
+        return {
+            url: url.origin,
+            key
+        };
     }
 
     function setAuthBusy(value) {
+
         authBusy = value;
+
         byId("google-button").disabled = value || !db;
         byId("github-button").disabled = value || !db;
         byId("logout-button").disabled = value || !db;
     }
 
     function renderSession(session) {
+
         const user = session && session.user;
+
         byId("login-panel").hidden = !!user;
         byId("account-panel").hidden = !user;
+
         byId("account-name").textContent = user
-            ? (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.user_name)) || user.email || user.id
+            ? (
+                user.user_metadata &&
+                (
+                    user.user_metadata.full_name ||
+                    user.user_metadata.user_name
+                )
+              ) || user.email || user.id
             : "";
-        byId("account-email").textContent = user && user.email || "";
+
+        byId("account-email").textContent =
+            user && user.email || "";
     }
 
     function friendlyError(error) {
-        const message = error && error.message || String(error);
-        if (/provider.*(not enabled|disabled)|unsupported provider/i.test(message)) {
-            return "Этот способ входа ещё не включён. В Supabase открой Authentication → Sign In / Providers и настрой выбранный сервис.";
+
+        const message =
+            error && error.message || String(error);
+
+        if (
+            /provider.*(not enabled|disabled)|unsupported provider/i.test(message)
+        ) {
+            return "Этот способ входа ещё не включён. Проверь настройки авторизации в Supabase.";
         }
-        if (/fetch|network/i.test(message)) return "Не удалось связаться с Supabase. Проверь интернет, Project URL и состояние проекта.";
+
+        if (/fetch|network/i.test(message)) {
+            return "Не удалось связаться с сервером. Проверь интернет и состояние проекта Supabase.";
+        }
+
         return message;
     }
 
     async function login(provider) {
+
         if (authBusy) return;
-        if (!["google", "github"].includes(provider)) return;
-        if (!isWeb()) {
-            location.assign(SITE_URL + "?login=" + provider);
+
+        if (!["google", "github"].includes(provider)) {
             return;
         }
+
+        if (!isWeb()) {
+
+            location.assign(
+                SITE_URL + "?login=" + provider
+            );
+
+            return;
+        }
+
         if (!db) return;
+
         setAuthBusy(true);
-        byId("auth-status").textContent = "Открываем " + (provider === "google" ? "Google" : "GitHub") + "…";
+
+        byId("auth-status").textContent =
+            "Открываем " +
+            (provider === "google" ? "Google" : "GitHub") +
+            "…";
+
         try {
-            const { data, error } = await db.auth.signInWithOAuth({
-                provider,
-                options: { redirectTo: redirectUrl(), skipBrowserRedirect: true }
-            });
+
+            const { data, error } =
+                await db.auth.signInWithOAuth({
+                    provider,
+                    options: {
+                        redirectTo: redirectUrl(),
+                        skipBrowserRedirect: true
+                    }
+                });
+
             if (error) throw error;
-            if (!data || !data.url) throw new Error("Supabase не вернул адрес для входа.");
-            // Перенаправление выполняется только после проверки ответа SDK.
+
+            if (!data || !data.url) {
+                throw new Error(
+                    "Supabase не вернул адрес для входа."
+                );
+            }
+
             location.assign(data.url);
+
         } catch (error) {
-            byId("auth-status").textContent = "Ошибка входа: " + friendlyError(error);
+
+            byId("auth-status").textContent =
+                "Ошибка входа: " + friendlyError(error);
+
             setAuthBusy(false);
         }
     }
 
     async function logout() {
+
         if (!db || authBusy) return;
+
         setAuthBusy(true);
+
         try {
-            const { error } = await db.auth.signOut({ scope: "local" });
+
+            const { error } = await db.auth.signOut({
+                scope: "local"
+            });
+
             if (error) throw error;
+
             renderSession(null);
-            byId("auth-status").textContent = "Вы вышли из аккаунта.";
+
+            byId("auth-status").textContent =
+                "Вы вышли из аккаунта.";
+
         } catch (error) {
-            byId("auth-status").textContent = "Ошибка выхода: " + friendlyError(error);
-        } finally { setAuthBusy(false); }
+
+            byId("auth-status").textContent =
+                "Ошибка выхода: " + friendlyError(error);
+
+        } finally {
+
+            setAuthBusy(false);
+        }
     }
 
     async function initialize() {
+
         byId("local-notice").hidden = isWeb();
+
         setAuthBusy(true);
+
         try {
-            if (!window.supabase) throw new Error("Библиотека Supabase не загрузилась. Проверь интернет и обнови страницу.");
-            db = window.supabase.createClient(connection.url, connection.key, {
-                auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" }
-            });
-            const listener = db.auth.onAuthStateChange((event, session) => {
-                renderSession(session);
-                if (event === "SIGNED_IN") byId("auth-status").textContent = "Вход выполнен через Supabase.";
-                if (event === "SIGNED_OUT") byId("auth-status").textContent = "Вы вышли из аккаунта.";
-            });
-            authSubscription = listener.data.subscription;
-            const { data, error } = await db.auth.getSession();
+
+            if (!window.supabase) {
+                throw new Error(
+                    "Библиотека Supabase не загрузилась. Проверь интернет и обнови страницу."
+                );
+            }
+
+            db = window.supabase.createClient(
+                connection.url,
+                connection.key,
+                {
+                    auth: {
+                        persistSession: true,
+                        autoRefreshToken: true,
+                        detectSessionInUrl: true,
+                        flowType: "implicit"
+                    }
+                }
+            );
+
+            const listener = db.auth.onAuthStateChange(
+                (event, session) => {
+
+                    renderSession(session);
+
+                    if (event === "SIGNED_IN") {
+                        byId("auth-status").textContent =
+                            "Вход выполнен успешно.";
+                    }
+
+                    if (event === "SIGNED_OUT") {
+                        byId("auth-status").textContent =
+                            "Вы вышли из аккаунта.";
+                    }
+                }
+            );
+
+            authSubscription =
+                listener.data.subscription;
+
+            const { data, error } =
+                await db.auth.getSession();
+
             if (error) throw error;
+
             renderSession(data.session);
-            byId("auth-status").textContent = data.session ? "Вход выполнен через Supabase." : "Вы ещё не вошли.";
+
+            byId("auth-status").textContent =
+                data.session
+                    ? "Вход выполнен успешно."
+                    : "Вы ещё не вошли.";
+
         } catch (error) {
-            byId("auth-status").textContent = friendlyError(error);
-        } finally { setAuthBusy(false); }
-        const query = new URLSearchParams(location.search);
-        const hash = new URLSearchParams(location.hash.slice(1));
-        const oauthError = query.get("error_description") || hash.get("error_description");
-        if (oauthError) {
-            byId("auth-status").textContent = "Вход не завершён: " + oauthError;
-            // Убираем параметры неудачного входа, чтобы повторное открытие не показывало старую ошибку.
-            try { history.replaceState(null, "", location.pathname); } catch (_) {}
+
+            byId("auth-status").textContent =
+                friendlyError(error);
+
+        } finally {
+
+            setAuthBusy(false);
         }
+
+        const query =
+            new URLSearchParams(location.search);
+
+        const hash =
+            new URLSearchParams(location.hash.slice(1));
+
+        const oauthError =
+            query.get("error_description") ||
+            hash.get("error_description");
+
+        if (oauthError) {
+
+            byId("auth-status").textContent =
+                "Вход не завершён: " + oauthError;
+
+            try {
+                history.replaceState(
+                    null,
+                    "",
+                    location.pathname
+                );
+            } catch (_) {}
+        }
+
         const intent = query.get("login");
-        if (!oauthError && isWeb() && ["google", "github"].includes(intent)) {
-            history.replaceState(null, "", location.pathname);
-            if (byId("account-panel").hidden) await login(intent);
+
+        if (
+            !oauthError &&
+            isWeb() &&
+            ["google", "github"].includes(intent)
+        ) {
+
+            history.replaceState(
+                null,
+                "",
+                location.pathname
+            );
+
+            if (byId("account-panel").hidden) {
+                await login(intent);
+            }
         }
     }
 
     window.addEventListener("pageshow", event => {
-        if (event.persisted) setAuthBusy(false);
+
+        if (event.persisted) {
+            setAuthBusy(false);
+        }
     });
+
     globalThis.authReady = initialize();
+
 </script>
+
 </body>
 </html>
